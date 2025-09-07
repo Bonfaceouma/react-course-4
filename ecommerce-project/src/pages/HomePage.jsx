@@ -3,13 +3,13 @@ import { useEffect,useState } from 'react';
 import { Header } from '../components/Header';
 import './HomePage.css';
 
-export function HomePage() {
+export function HomePage({cart}) {
 
     //acessing the data from the backend instead of our javascript file
 
     const [products,setProducts] = useState([])
 
-    const [cart,setCart] =useState([])
+    
 
     useEffect(()=>{
                axios.get('/api/products')
@@ -19,11 +19,7 @@ export function HomePage() {
 
        // getting request fo cart data from the backend
 
-       axios.get('/api/cart-items')
-         .then((response)=>{
-            setCart(response.data)
-         })
-
+      
     },[])
         return (
         <>

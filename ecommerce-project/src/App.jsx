@@ -1,4 +1,6 @@
-import { Routes ,Route} from 'react-router'
+import { Routes ,Route,} from 'react-router'
+import { useEffect,useState } from 'react'
+import axios from 'axios'
 import { HomePage } from './pages/HomePage'
 import { OrdersPage } from './pages/OrdersPage'
 import { CheckOutPage } from './pages/CheckOutPage'
@@ -6,10 +8,21 @@ import './App.css'
 
 function App() {
 
+  const [cart,setCart] =useState([])
+  
+  useEffect(()=>{
+        axios.get('/api/cart-items')
+         .then((response)=>{
+            setCart(response.data)
+         })
+
+  },[])
+   
+
   return (
     <Routes>
-       <Route index element={<HomePage/>} />
-       <Route path='/checkout' element={<CheckOutPage />} />
+       <Route index element={<HomePage cart={cart}/>} />
+       <Route path='/checkout' element={<CheckOutPage cart = {cart} />} />
        <Route path='/orders' element={<OrdersPage/>}/>
     </Routes>
     
