@@ -16,18 +16,28 @@ export function CheckOutPage({ cart }) {
     const [paymentSummary, setPaymentSummary] = useState(null);
 
     useEffect(() => {
-        axios.get('api/delivery-options?expand=estimatedDeliveryTime')
-            .then((response) => {
+
+        const fetchCheckOutData = async()=>{
+          const response = await axios.get('api/delivery-options?expand=estimatedDeliveryTime')
+            
                 setDeliveryOptions(response.data)
-            });
+            
 
-        // using axios to get the payment summery
-
-        axios.get('/api/payment-summary')
-            .then((response) => {
+     
+        }
+        
+           // using axios to get the payment summery
+           
+        const fetchPymentSummaryData = async()=>{
+               const response = await axios.get('/api/payment-summary')
+            
                 setPaymentSummary(response.data);
-            })
-    }, []);
+            
+        }
+       
+        fetchCheckOutData()
+        fetchPymentSummaryData()
+            }, []);
     return (
         <>
             <title>Checkout</title>
