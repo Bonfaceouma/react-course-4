@@ -8,7 +8,7 @@ import { PaymentSummary } from './PaymentSummary';
 
 //import { useActionData } from 'react-router';
 
-export function CheckOutPage({ cart }) {
+export function CheckOutPage({ cart , loadCart}) {
     const [deliveryOptions, setDeliveryOptions] = useState([]);
 
     // creating a state for the payment summary
@@ -37,7 +37,7 @@ export function CheckOutPage({ cart }) {
        
         fetchCheckOutData()
         fetchPymentSummaryData()
-            }, []);
+            }, [cart]);
     return (
         <>
             <title>Checkout</title>
@@ -65,7 +65,7 @@ export function CheckOutPage({ cart }) {
                 <div className="page-title">Review your order</div>
 
                 <div className="checkout-grid">
-                   <OrderSummary cart={cart} deliveryOptions={deliveryOptions}/>
+                   <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart={loadCart} />
 
                    <PaymentSummary paymentSummary = {paymentSummary}/>
 
